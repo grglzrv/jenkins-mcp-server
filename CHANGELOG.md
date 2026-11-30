@@ -40,6 +40,41 @@ from the matching version entry after CI validates it.
 
 - None yet.
 
+## [2.10.20] - 2026-11-30
+
+### Highlights
+
+- Update HTTPX to 0.29.0 and the development PyYAML minimum to 6.0.4.
+
+### New Features
+
+- None.
+
+### Improvements
+
+- Synchronize the hash-checked runtime dependency lock with the HTTPX minimum.
+- Keep the package, Helm chart, Kubernetes manifests and documented deployment commands on the same release version.
+
+### Bug Fixes
+
+- Correct the dependency mismatch that prevented offline Docker wheelhouse installation and blocked Jenkins TLS and Kubernetes smoke tests.
+
+### Breaking Changes
+
+- None expected; the project already requires Python 3.11 or newer.
+
+### Known Issues
+
+- None identified in the dependency update review.
+
+### Security
+
+- Adopt the PyYAML release containing upstream merge-key expansion hardening for development and manifest validation.
+
+### Upgrade Notes
+
+- Rebuild container images using the updated runtime lock and deploy the matching chart or manifest version. No configuration migration is expected.
+
 ## [2.10.19] - 2026-11-23
 
 ### Highlights
