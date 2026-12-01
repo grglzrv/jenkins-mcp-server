@@ -12,8 +12,9 @@ accepted by the API server, the pod starts, the probes pass, the chart's own
 test pod reaches the Service through the NetworkPolicy, an upgrade over the
 existing release succeeds, and uninstall leaves nothing behind.
 
-| Kubernetes | k3s image tested | Result |
+| Kubernetes | k3s release tested | Result |
 | --- | --- | --- |
+| 1.37 | `v1.37.2+k3s1` | Included in CI and release smoke matrix; see workflow results |
 | 1.36 | `v1.36.2+k3s1` | ✅ install, upgrade and uninstall verified |
 | 1.35 | `v1.35.6+k3s1` | ✅ install, upgrade and uninstall verified |
 | 1.34 | `v1.34.9+k3s1` | ✅ install, upgrade and uninstall verified |

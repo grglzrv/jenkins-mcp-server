@@ -307,7 +307,7 @@ jobs:
     if: needs.validate.outputs.publish == 'true'
     uses: ./.github/workflows/chart-smoke.yml
     with:
-      k3s_versions: '["v1.36.2+k3s1","v1.35.6+k3s1"]'
+      k3s_versions: '["v1.37.2+k3s1","v1.36.2+k3s1","v1.35.6+k3s1"]'
       source_ref: ${{ needs.validate.outputs.source_sha }}
 
   github-release:
