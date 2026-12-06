@@ -469,9 +469,23 @@ jobs:
         run: |
           helm repo add external-secrets https://charts.external-secrets.io
           helm repo update external-secrets
-          helm install external-secrets external-secrets/external-secrets \
+          # Download before installing so transient release-asset failures do not
+          # leave a partially installed release. Keep the chart version pinned.
+          chart_dir=$(mktemp -d)
+          trap 'rm -rf "$chart_dir"' EXIT
+          for attempt in 1 2 3; do
+            if helm pull external-secrets/external-secrets \
+              --version "$ESO_CHART_VERSION" --destination "$chart_dir"; then
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              exit 1
+            fi
+            sleep "$((attempt * 10))"
+            helm repo update external-secrets
+          done
+          helm install external-secrets "$chart_dir/external-secrets-$ESO_CHART_VERSION.tgz" \
             --namespace external-secrets --create-namespace \
-            --version "$ESO_CHART_VERSION" \
             --set installCRDs=true \
             --wait --timeout 6m
 
