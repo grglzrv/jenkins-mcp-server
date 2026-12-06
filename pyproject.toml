@@ -27,8 +27,8 @@ dependencies = [
   "mcp>=2.3.0,<3",
   "httpx>=0.29.0,<1",
   "pydantic>=2.14.4,<3",
-  "pydantic-settings>=2.16.3,<3",
-  "uvicorn>=0.54.0,<1",
+  "pydantic-settings>=2.16.4,<3",
+  "uvicorn>=0.55.0,<1",
 ]
 
 [project.urls]
