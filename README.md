@@ -404,7 +404,7 @@ removed from discovery as well as refused on call.
 ### Verified, not asserted
 
 Every tool is exercised against four Jenkins LTS lines in CI, and the chart is
-installed into real k3s clusters across four Kubernetes versions — install,
+installed into real k3s clusters across five Kubernetes versions — install,
 upgrade, `helm test`, uninstall. A probe speaks MCP through the proxy and asserts
 denied tools are absent from `tools/list` and refused on call.
 

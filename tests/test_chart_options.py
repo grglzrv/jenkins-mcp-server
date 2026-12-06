@@ -1727,8 +1727,10 @@ def test_readme_headline_claims_match_reality() -> None:
     # Kubernetes versions actually installed by the smoke matrix.
     smoke = (ROOT / ".github/workflows/chart-smoke.yml").read_text()
     minors = {m for m in re.findall(r"v(1\.\d+)\.\d+\+k3s", smoke)}
-    assert "four Kubernetes versions" in " ".join(readme.split())
-    assert len(minors) == 4, f"smoke matrix covers {sorted(minors)}"
+    assert "five Kubernetes versions" in " ".join(readme.split())
+    assert minors == {"1.33", "1.34", "1.35", "1.36", "1.37"}, (
+        f"smoke matrix covers {sorted(minors)}"
+    )
 
     # The defaults the intro promises are opt-in.
     mcp = values()["mcp"]
