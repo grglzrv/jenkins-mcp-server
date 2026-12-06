@@ -40,6 +40,40 @@ from the matching version entry after CI validates it.
 
 - None yet.
 
+## [2.10.21] - 2026-12-06
+
+### Highlights
+
+- Update pydantic-settings to 2.16.4 and Uvicorn to 0.55.0.
+
+### New Features
+
+- None.
+
+### Improvements
+
+- Align runtime dependency minimums and SHA-256 hash-checked locks with the updated versions.
+
+### Bug Fixes
+
+- Adopt upstream settings-source precedence fixes and Uvicorn HTTP and WebSocket handling fixes.
+
+### Breaking Changes
+
+- Uvicorn drops Python 3.10, which is already outside the project's supported Python range. Upstream CLI empty-value handling and access-log request target formatting have changed.
+
+### Known Issues
+
+- No additional issues identified in the dependency review; full CI validation is required.
+
+### Security
+
+- Adopt upstream pydantic-settings secret-file path and size enforcement, bounded directory traversal, and CLI input hardening.
+
+### Upgrade Notes
+
+- Deploy matching 2.10.21 application and chart versions. Review custom settings-source and access-log consumers for upstream behavior changes.
+
 ## [2.10.20] - 2026-11-30
 
 ### Highlights
