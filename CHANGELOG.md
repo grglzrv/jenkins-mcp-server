@@ -40,6 +40,41 @@ from the matching version entry after CI validates it.
 
 - None yet.
 
+## [2.10.22] - 2026-12-14
+
+### Highlights
+
+- Update the Streamable HTTP server to Uvicorn 0.56.0 for more reliable shutdowns.
+- Keep the existing transport settings and Helm values during upgrades.
+
+### New Features
+
+- None.
+
+### Improvements
+
+- Raise the minimum Ruff version to 0.17.7 for development and CI.
+
+### Bug Fixes
+
+- Uvicorn now tells HTTP/1.1 clients when it will close the connection after a response during shutdown. This helps clients avoid reusing a closing connection during rollouts.
+
+### Breaking Changes
+
+- None.
+
+### Known Issues
+
+- None known.
+
+### Security
+
+- Refresh the SHA-256 hashes for Uvicorn 0.56.0 in the runtime lockfile. Jenkins permissions and guardrail policies are unchanged.
+
+### Upgrade Notes
+
+- Upgrade the application and Helm chart together to 2.10.22. No configuration changes are required.
+
 ## [2.10.21] - 2026-12-06
 
 ### Highlights
